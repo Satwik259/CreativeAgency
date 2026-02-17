@@ -1,72 +1,62 @@
 import { Link, NavLink } from "react-router-dom";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 import logo from "../../images/logo.png";
 
 export default function Navbar() {
-  return (
-    <nav className="bg-[#2A4D9B] text-white h-25 px-6 py-3 flex justify-between items-center">
-        <Link to="/">
-              <img src={logo}  className="h-16.25 w-auto object-contain" />
-        </Link>
+    const [open, setOpen] = useState(false);
 
-     <div className="flex space-x-6 text-white">
+    const navLinkClass = ({ isActive }) =>
+        `block py-2 transition-colors hover:text-[#7EB6FF] ${isActive ? "font-bold text-white" : ""
+        }`;
 
-  <NavLink
-    to="/"
-    className={({ isActive }) =>
-      `transition-colors hover:text-[#7EB6FF] ${
-        isActive ? "font-bold text-white" : ""
-      }`
-    }
-  >
-    Home
-  </NavLink>
+    return (
+        <nav className="bg-[#2A4D9B] text-white px-6 py-3">
 
-  <NavLink
-    to="/services"
-    className={({ isActive }) =>
-      `transition-colors hover:text-[#7EB6FF] ${
-        isActive ? "font-bold text-white" : ""
-      }`
-    }
-  >
-    Services
-  </NavLink>
+            <div className="flex justify-between items-center">
 
-  <NavLink
-    to="/blog"
-    className={({ isActive }) =>
-      `transition-colors hover:text-[#7EB6FF] ${
-        isActive ? "font-bold text-white" : ""
-      }`
-    }
-  >
-    Blog
-  </NavLink>
+                <Link to="/">
+                    <img
+                        src={logo}
+                        className="h-16 w-auto object-contain"
+                    />
+                </Link>
 
-  <NavLink
-    to="/about"
-    className={({ isActive }) =>
-      `transition-colors hover:text-[#7EB6FF] ${
-        isActive ? "font-bold text-white" : ""
-      }`
-    }
-  >
-    About
-  </NavLink>
+                <div className="hidden md:flex space-x-6">
+                    <NavLink to="/" className={navLinkClass}>Home</NavLink>
+                    <NavLink to="/services" className={navLinkClass}>Services</NavLink>
+                    <NavLink to="/blog" className={navLinkClass}>Blog</NavLink>
+                    <NavLink to="/about" className={navLinkClass}>About</NavLink>
+                    <NavLink to="/contact" className={navLinkClass}>Contact</NavLink>
+                </div>
 
-  <NavLink
-    to="/contact"
-    className={({ isActive }) =>
-      `transition-colors hover:text-[#7EB6FF] ${
-        isActive ? "font-bold text-white" : ""
-      }`
-    }
-  >
-    Contact
-  </NavLink>
+                <button
+                    className="md:hidden"
+                    onClick={() => setOpen(!open)}
+                >
+                    {open ? <X size={28} /> : <Menu size={28} />}
+                </button>
 
-</div>
+            </div>
 
-    </nav>
-  );
+            {open && (
+                <div
+                    className={`
+    md:hidden overflow-hidden transition-all duration-300 ease-in-out
+    ${open ? "max-h-60 opacity-100 mt-4" : "max-h-0 opacity-0"}
+  `}
+                >
+                    <div className="flex flex-col space-y-3 pb-3">
+                        <NavLink to="/" onClick={() => setOpen(false)} className={navLinkClass}>Home</NavLink>
+                        <NavLink to="/services" onClick={() => setOpen(false)} className={navLinkClass}>Services</NavLink>
+                        <NavLink to="/blog" onClick={() => setOpen(false)} className={navLinkClass}>Blog</NavLink>
+                        <NavLink to="/about" onClick={() => setOpen(false)} className={navLinkClass}>About</NavLink>
+                        <NavLink to="/contact" onClick={() => setOpen(false)} className={navLinkClass}>Contact</NavLink>
+                    </div>
+                </div>
+
+            )}
+
+        </nav>
+    );
 }

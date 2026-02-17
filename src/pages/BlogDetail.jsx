@@ -42,7 +42,6 @@ Responsive layouts, fast loading speeds, and intuitive navigation are essential 
 `,
   },
 
-  // ⭐ NEW CONTENT FOR NEW POSTS
 
   {
     id: "5",
